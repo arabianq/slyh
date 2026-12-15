@@ -78,10 +78,8 @@ impl Application {
                 format!("{} / {}", format_time(position), format_time(duration))
             }
 
-            let progress_text = format_time_pair(
-                self.audio_props.position as f32,
-                self.audio_props.duration as f32,
-            );
+            let progress_text =
+                format_time_pair(self.audio_props.position, self.audio_props.duration);
 
             let progress_label =
                 Label::new(RichText::new(progress_text).size(16.0)).selectable(false);

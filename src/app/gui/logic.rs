@@ -188,8 +188,13 @@ impl Application {
     fn process_input(&mut self, ctx: &Context) {
         ctx.input(|i| {
             // Process drag and drop
-            for idx in 0..i.raw.dropped_files.len() {
-                let dropped_file = &i.raw.dropped_files[idx];
+            for (idx, dropped_file) in i
+                .raw
+                .dropped_files
+                .iter()
+                .enumerate()
+                .take(i.raw.dropped_files.len())
+            {
                 let path = &dropped_file.path().to_path_buf();
                 if idx == 0 {
                     self.file_path = Some(path.clone());
