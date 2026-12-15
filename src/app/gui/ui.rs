@@ -204,9 +204,9 @@ impl Application {
                     ui.spacing_mut().slider_width = ui.available_width();
                     let progress_slider = Slider::new(
                         &mut self.audio_props.position,
-                        0..=self.audio_props.duration,
+                        0.0..=self.audio_props.duration,
                     )
-                    .step_by(1.0)
+                    .step_by(0.01)
                     .show_value(false)
                     .trailing_fill(true);
                     if ui
@@ -214,7 +214,7 @@ impl Application {
                         .drag_stopped()
                     {
                         let new_position =
-                            std::time::Duration::from_secs(self.audio_props.position);
+                            std::time::Duration::from_secs_f32(self.audio_props.position);
                         match sink.try_seek(new_position) {
                             Ok(_) => (),
                             Err(e) => {

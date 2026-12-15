@@ -25,8 +25,8 @@ enum Action {
 }
 
 struct AudioProperties {
-    duration: u64,
-    position: u64,
+    duration: f32,
+    position: f32,
 
     sample_rate: Option<u32>,
     bitrate: Option<u32>,
@@ -69,8 +69,8 @@ impl Application {
             file_path_normilized,
             actions,
             audio_props: AudioProperties {
-                duration: 0,
-                position: 0,
+                duration: 0.0,
+                position: 0.0,
                 sample_rate: None,
                 bitrate: None,
                 channels: None,

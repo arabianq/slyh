@@ -86,8 +86,8 @@ impl Application {
             }
 
             self.audio_props.position = match sink.empty() {
-                true => 0,
-                false => sink.get_pos().as_secs(),
+                true => 0.0,
+                false => sink.get_pos().as_secs_f32(),
             };
 
             if sink.empty() && !self.is_finished {
@@ -165,7 +165,7 @@ impl Application {
         let file = fs::File::open(self.file_path.as_ref().unwrap())?;
         let source = rodio::Decoder::try_from(file)?;
 
-        self.audio_props.duration = source.total_duration().unwrap_or_default().as_secs();
+        self.audio_props.duration = source.total_duration().unwrap_or_default().as_secs_f32();
         self.audio_sink.as_ref().unwrap().clear();
         self.audio_sink.as_ref().unwrap().append(source);
         self.audio_sink.as_ref().unwrap().play();
@@ -243,10 +243,10 @@ impl Application {
                 && let Some(sink) = &self.audio_sink
             {
                 let current_position = self.audio_props.position;
-                let mut new_position =
-                    current_position - 5 * position_backward as u64 + 5 * position_forward as u64;
-                new_position = new_position.clamp(0, self.audio_props.duration);
-                sink.try_seek(std::time::Duration::from_secs(new_position))
+                let mut new_position = current_position - 5.0 * (position_backward as u64 as f32)
+                    + 5.0 * (position_forward as u64 as f32);
+                new_position = new_position.clamp(0.0, self.audio_props.duration);
+                sink.try_seek(std::time::Duration::from_secs_f32(new_position))
                     .ok();
             }
         });
