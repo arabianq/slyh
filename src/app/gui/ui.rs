@@ -9,21 +9,21 @@ impl Application {
         self.toasts.show(ui.ctx());
 
         if self.file_path.is_none() {
-            CentralPanel::default().show_inside(ui, |ui| {
+            CentralPanel::default().show(ui, |ui| {
                 self.welcome_message(ui);
             });
             return;
         }
 
-        Panel::top("header_panel").show_inside(ui, |ui| {
+        Panel::top("header_panel").show(ui, |ui| {
             self.header(ui);
         });
 
-        Panel::bottom("footer_panel").show_inside(ui, |ui| {
+        Panel::bottom("footer_panel").show(ui, |ui| {
             self.footer(ui);
         });
 
-        CentralPanel::default().show_inside(ui, |ui| {
+        CentralPanel::default().show(ui, |ui| {
             self.controls(ui);
         });
     }
@@ -37,7 +37,7 @@ impl Application {
 
         let response = ui.interact(
             inner_response.response.rect,
-            ui.id().with("welcome_screen_click"),
+            ui.scope_id().with("welcome_screen_click"),
             Sense::click(),
         );
 

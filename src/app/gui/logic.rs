@@ -190,16 +190,15 @@ impl Application {
             // Process drag and drop
             for idx in 0..i.raw.dropped_files.len() {
                 let dropped_file = &i.raw.dropped_files[idx];
-                if let Some(path) = &dropped_file.path {
-                    if idx == 0 {
-                        self.file_path = Some(path.clone());
-                        self.file_path_normilized =
-                            Some(path.to_string_lossy().nfc().collect::<String>());
-                        self.actions.push(Action::ReadFileProps);
-                        self.actions.push(Action::PlayFile);
-                    } else {
-                        self.actions.push(Action::StartNewInstance(path.clone()));
-                    }
+                let path = &dropped_file.path().to_path_buf();
+                if idx == 0 {
+                    self.file_path = Some(path.clone());
+                    self.file_path_normilized =
+                        Some(path.to_string_lossy().nfc().collect::<String>());
+                    self.actions.push(Action::ReadFileProps);
+                    self.actions.push(Action::PlayFile);
+                } else {
+                    self.actions.push(Action::StartNewInstance(path.clone()));
                 }
             }
 

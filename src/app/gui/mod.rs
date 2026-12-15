@@ -3,7 +3,7 @@ mod ui;
 
 use crate::app::config::{Config, load_config};
 use anyhow::{Result, anyhow};
-use eframe::{Frame, HardwareAcceleration, NativeOptions};
+use eframe::{Frame, NativeOptions};
 use egui::{Context, FontData, FontDefinitions, FontFamily, FontTweak, Ui, ViewportBuilder, vec2};
 use egui_notify::Toasts;
 use lofty::file::FileType as LoftyFileType;
@@ -102,7 +102,7 @@ fn add_font(font_name: &str, font_bytes: &[u8], fonts: &mut FontDefinitions) -> 
 
     let font_data = FontData::from_owned(font_bytes.to_vec()).tweak(FontTweak {
         scale: config.fonts.scale,
-        hinting_override: Some(config.fonts.enable_hinting),
+        hinting: Some(config.fonts.enable_hinting),
         ..Default::default()
     });
 
@@ -169,13 +169,7 @@ pub fn run_gui(file_path: Option<PathBuf>) -> Result<()> {
     let config = load_config()?;
 
     let options = NativeOptions {
-        vsync: config.egui.vsync,
         centered: config.egui.centered,
-        hardware_acceleration: if config.egui.hardware_acceleration {
-            HardwareAcceleration::Preferred
-        } else {
-            HardwareAcceleration::Off
-        },
         viewport: ViewportBuilder::default()
             .with_app_id("ru.arabianq.slyh")
             .with_title("Slyh - Audio Player")
