@@ -4,7 +4,7 @@
 %global cargo_install_lib 0
 
 Name:            slyh
-Version:         1.0.0
+Version:         1.0.1
 Release:         %autorelease
 Summary:         Simple yet powerful audio player
 
